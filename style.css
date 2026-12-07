@@ -1,0 +1,88 @@
+/* Wordrove site: Ink and Ember. E-paper ground, ink text, one ember accent. */
+:root {
+  --ground: #ECEAE4;
+  --ink: #111111;
+  --muted: #5E5C57;
+  --rule: #C9C6BE;
+  --page: #F7F6F2;
+  --ember: #B8301A;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1B1A18;
+    --ink: #DEDAD0;
+    --muted: #9A958B;
+    --rule: #33302C;
+    --page: #24221F;
+    --ember: #D9654A;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 18px/1.6 var(--sans);
+}
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 16px; top: 16px; background: var(--page); padding: 8px 12px; border: 2px solid var(--ink); }
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 22px/1 var(--serif); text-decoration: none; }
+.brand img { display: block; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+.site-nav a { text-decoration: none; padding: 6px 0; border-top: 2px solid transparent; }
+.site-nav a[aria-current="page"] { font-weight: 700; border-top-color: var(--ink); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.2; }
+h1 { font-size: 40px; margin: 56px 0 8px; }
+h2 { font-size: 26px; margin: 40px 0 8px; }
+p, ul { margin: 0 0 16px; }
+.lede { font: 400 22px/1.5 var(--serif); color: var(--muted); margin-bottom: 32px; }
+.meta { color: var(--muted); }
+
+/* Landing */
+.hero { padding: 24px 0 48px; border-bottom: 1px solid var(--rule); }
+.hero h1 { font-size: 48px; margin-top: 48px; }
+.entry { font-family: var(--serif); background: var(--page); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 20px 24px; margin: 32px 0 8px; }
+.entry .hw { font-size: 28px; font-weight: 700; }
+.entry .pos { color: var(--muted); font-style: italic; margin-left: 8px; }
+.entry p { margin: 8px 0 0; }
+.entry .star { color: var(--ember); }
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps li { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.steps h3 { font-size: 22px; margin: 0 0 4px; }
+.steps p { margin: 0; color: var(--muted); }
+
+/* Legal pages */
+.legal h2 { font-size: 22px; }
+.summary { background: var(--page); border-left: 2px solid var(--ink); padding: 4px 20px; margin: 24px 0; }
+.summary h2 { margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 16px; }
+caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+thead th { font-weight: 700; }
+tbody th { font-weight: 700; font-family: var(--serif); }
+
+.site-footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40px; color: var(--muted); font-size: 16px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.site-footer p { margin: 0; }
+.made-by { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  h1, .hero h1 { font-size: 34px; }
+  .lede { font-size: 20px; }
+}
+
+/* Dark sticker: light border, soft shadow (a light shadow glares). */
+@media (prefers-color-scheme: dark) {
+  .entry { border-width: 1.5px; border-color: #DEDAD0; box-shadow: 4px 4px 0 #55514A; }
+}
